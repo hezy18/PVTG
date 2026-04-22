@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Experiment Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN VIEW -->
+  <div id="view-login" class="view active">
+    <div class="login-container">
+      <div class="login-box">
+        <h1>Video Experiment</h1>
+        <div id="login-error" class="login-error" style="display:none"></div>
+        <!-- Sign In (default) -->
+        <div id="signin-form">
+          <input type="text" id="input-uid" placeholder="User ID">
+          <input type="password" id="input-pwd" placeholder="Password">
+          <button onclick="doLogin()">Sign In / 登录</button>
+          <p class="login-switch">Don't have an account? / 没有账号？ <a href="#" onclick="toggleSignUp(true);return false;">Sign Up / 注册</a></p>
+        </div>
+        <!-- Sign Up -->
+        <div id="signup-form" style="display:none">
+          <input type="text" id="signup-uid" placeholder="Choose a User ID / 输入用户名">
+          <input type="password" id="signup-pwd" placeholder="Choose a Password / 输入密码">
+          <input type="password" id="signup-pwd2" placeholder="Confirm Password / 确认密码">
+          <button onclick="doSignUp()">Sign Up / 注册</button>
+          <p class="login-switch">Already have an account? / 已有账号？ <a href="#" onclick="toggleSignUp(false);return false;">Sign In / 登录</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANGUAGE SELECTION VIEW (Module A users only) -->
+  <div id="view-lang-select" class="view">
+    <div class="login-container">
+      <div class="login-box">
+        <h1>Video Experiment</h1>
+        <p class="lang-select-hint">Please select your language<br>请选择您的语言</p>
+        <button class="lang-select-btn" onclick="selectLang('ZH')">中文 (Chinese)</button>
+        <button class="lang-select-btn lang-select-btn-en" onclick="selectLang('EN')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE B: Instructions -->
+  <div id="view-instr-b" class="view">
+    <div class="header">
+      <div class="header-left">
+        <h2>Module B — Instructions / 实验说明</h2>
+      </div>
+      <div class="header-right">
+        <span id="user-label-instr-b"></span>
+        <button class="btn btn-secondary" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="instr-container">
+        <div class="instr-body">
+          <h2>Thumbnail Selection Experiment / 封面选择实验</h2>
+          <p class="instr-intro">
+            You will see <strong>20 video cases</strong>. For each case, please select the <strong>3 covers you like the most</strong> and would most like to click on.
+          </p>
+          <p class="instr-intro" style="color:#666">
+            您将看到 <strong>20 个视频案例</strong>。对于每个案例，请选出您<strong>最喜欢、最想点击的 3 个封面</strong>。
+          </p>
+
+          <div class="instr-section">
+            <h3>Steps / 操作步骤</h3>
+            <ol class="instr-steps">
+              <li><strong>Browse Covers:</strong> For each case, you will see 11 candidate cover images displayed in random order.<br>
+                <span style="color:#666">浏览封面：每个案例会以随机顺序展示 11 张候选封面图。</span></li>
+              <li><strong>Select Three:</strong> Click to select the <strong>3 covers</strong> that attract you the most. Your selections will be labeled with numbered badges (1, 2, 3).<br>
+                <strong style="color:#c0392b">Please base your selection solely on the cover's visual appeal, aesthetic design, and layout structure. Eliminate any linguistic bias: do not let your familiarity with a specific language (e.g., English or Chinese) influence your choice.</strong><br>
+                <span style="color:#666">选择三张：点击选出最吸引您的 <strong>3 张封面</strong>，系统会标注您的第 1、2、3 选择。</span><br>
+                <span style="color:#c0392b">请仅根据封面的视觉吸引力、设计美感和版式布局进行评判。请完全排除语言偏见——不要因为封面使用的是你熟悉的语言（如中文或英文）就产生偏好。</span></li>
+              <li><strong>Confirm &amp; Watch:</strong> After selecting, click "Confirm" to proceed to a short video. Watch the video and answer one quick question about how well it matched your expectations.<br>
+                <span style="color:#666">确认并观看：选好后点击"确认"进入视频播放页，观看视频后回答一个关于封面与内容匹配度的问题。</span></li>
+              <li><strong>Repeat:</strong> Complete all 20 cases, then click "Submit" to finish.<br>
+                <span style="color:#666">重复操作：完成全部 20 个案例后，点击"提交"结束实验。</span></li>
+            </ol>
+          </div>
+
+          <div class="instr-goal">
+            <h3>Our Expectations / 我们的期望</h3>
+            <p>We want to understand which cover images genuinely attract your attention based on <strong>visual appeal, aesthetics, and layout</strong> — not the language of any text. <strong>Please ignore whether the text on a cover is Chinese or English</strong> and focus purely on how the cover looks.<br>
+              <span style="color:#666">我们希望了解哪些封面图从<strong>视觉吸引力、美观度和版式</strong>角度真正吸引您的注意力，而非封面文字的语言。<strong>请忽略封面上的文字是中文还是英文</strong>，专注于封面的视觉表现。</span></p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-enter" id="btn-enter-b" onclick="enterModuleB()" disabled>
+          Please read the instructions (10s) / 请阅读说明 (10s)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHINESE VIDEO CHECK (EN users only) -->
+  <div id="view-chinese-check" class="view">
+    <div class="login-container">
+      <div class="login-box">
+        <h1>Video Experiment</h1>
+        <p class="lang-select-hint">Can you view and understand Chinese videos?</p>
+        <button class="lang-select-btn" onclick="setChinese(true)">Yes, I can understand Chinese videos</button>
+        <button class="lang-select-btn lang-select-btn-en" onclick="setChinese(false)">No, I cannot understand Chinese videos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTRUCTIONS VIEW -->
+  <div id="view-instructions" class="view">
+    <div class="header">
+      <div class="header-left">
+        <h2>Instructions / 实验说明</h2>
+      </div>
+      <div class="header-right">
+        <span id="user-label-instr"></span>
+        <button class="btn btn-secondary" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="instr-container">
+        <div class="instr-lang-toggle">
+          <button class="instr-lang-btn active" data-lang="en" onclick="switchInstrLang('en')">English</button>
+          <button class="instr-lang-btn" data-lang="zh" onclick="switchInstrLang('zh')">中文</button>
+        </div>
+
+        <!-- English Instructions -->
+        <div id="instr-en" class="instr-body">
+          <h2>Experimental Instructions</h2>
+          <p class="instr-intro">This study consists of two parts: <strong>Module A (Interest Collection)</strong> and <strong>Module B (Thumbnail Selection)</strong>. For this session, you are only required to complete <strong>Module A</strong>.</p>
+
+          <div class="instr-section">
+            <h3>Steps</h3>
+            <ol class="instr-steps">
+              <li><strong>Enter Module A:</strong> You will see two video sources: <strong>Vertical Videos</strong> and <strong>Horizontal Videos</strong>.</li>
+              <li><strong>Select Videos:</strong> Browse the selection page and pick <strong>video covers that genuinely interest you</strong> to watch. <strong>You do not need to click every video in order.</strong></li>
+              <li><strong>Watch &amp; Rate:</strong> Please watch the video in its entirety before providing a rating based on your <strong>true level of interest in the video content</strong>.</li>
+              <li><strong>Skip Mechanism:</strong> If you do not wish to continue watching the current video, you may stop at any time and <strong>provide a rating</strong>, then return to the list.</li>
+              <li id="instr-en-step5-zh" style="display:none"><strong>Target Count:</strong> Please complete watching and rating <strong><u>10–15 videos each</u></strong> for Horizontal and Vertical, totaling <strong>20–30</strong> videos.</li>
+              <li id="instr-en-step5-en"><strong>Target Count:</strong> Please complete watching and rating <strong><u>20–30 videos</u></strong> for Horizontal video.</li>
+              <li><strong>Submit:</strong> Once finished, return to the module selection page and click the <strong>"Finish"</strong> button in the top-right corner.</li>
+            </ol>
+          </div>
+
+          <div class="instr-goal">
+            <h3>Our Expectations</h3>
+            <p>We aim to understand your authentic interests and viewing preferences. Your honest feedback is vital to our research — there are no right or wrong answers. Please interact with the content based on your genuine feelings.</p>
+          </div>
+        </div>
+
+        <!-- Chinese Instructions -->
+        <div id="instr-zh" class="instr-body" style="display:none">
+          <h2>实验说明</h2>
+          <p class="instr-intro">本实验分为两个部分：<strong>模块 A（兴趣收集）</strong>与<strong>模块 B（封面选择）</strong>。本次实验您只需要完成<strong>模块 A</strong>。</p>
+
+          <div class="instr-section">
+            <h3>操作步骤</h3>
+            <ol class="instr-steps">
+              <li><strong>进入模块 A：</strong>您会看到两个视频来源——<strong>竖版视频</strong>与<strong>横版视频</strong>。</li>
+              <li><strong>挑选视频：</strong>在选择页面中挑选您<strong>感兴趣的视频封面</strong>点击观看，<strong>并不需要依次点击每一个视频</strong>。</li>
+              <li><strong>观看与评分：</strong>请将视频完整看完后，根据您<strong>对视频内容的真实兴趣程度</strong>进行打分。</li>
+              <li><strong>跳过机制：</strong>如果您不想继续观看当前视频，可以随时停止观看并<strong>进行打分</strong>，随后返回列表。</li>
+              <li><strong>完成量：</strong>请在<strong>横版和竖版中<u>分别</u></strong>完成 <strong><u>10–15 个</u></strong>视频的观看与打分，共完成 <strong>20–30</strong> 个视频。</li>
+              <li><strong>提交结果：</strong>全部完成后，回到模块选择页面，点击右上角的 <strong>"Finish"</strong> 按钮。</li>
+            </ol>
+          </div>
+
+          <div class="instr-goal">
+            <h3>我们的期望</h3>
+            <p>我们希望了解您的真实兴趣想法和观看偏好。您的反馈对我们的研究至关重要，实验结果没有对错之分，请根据您的真实感受进行操作。</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-enter" id="btn-confirm-enter" onclick="enterExperiment()" disabled>
+          Please read the instructions (10s) / 请阅读说明 (10s)
+        </button>
+        <div class="instr-dashboard-link">
+          <a href="#" onclick="showView('view-dashboard');return false;">Go to Dashboard / Module B →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="view-dashboard" class="view">
+    <div class="header">
+      <div class="header-left">
+        <button class="btn btn-outline-instr" onclick="showView('view-instructions')">&#128203; Instructions / 说明</button>
+      </div>
+      <div class="header-right">
+        <span id="user-label"></span>
+        <button class="btn btn-secondary" onclick="doLogout()">Logout</button>
+        <button class="btn btn-success" onclick="exportData()">Export Data</button>
+        <button id="btn-finish" class="btn btn-finish" onclick="finishStudy()" disabled>Finish A</button>
+        <span id="finish-status"></span>
+      </div>
+    </div>
+    <div class="dashboard">
+      <h1>Choose a Module &nbsp;<span class="dashboard-h1-cn">选择模块</span></h1>
+      <div class="module-cards">
+        <div class="module-card" onclick="showView('view-module-a')">
+          <h3>Module A &nbsp;<span class="card-title-cn">模块 A</span></h3>
+          <p>
+            <strong>Interest Collection</strong> / <strong>兴趣收集</strong><br><br>
+            Browse short videos, watch and rate each one based on your level of interest.<br>
+            <span class="card-cn">浏览短视频，根据您的兴趣程度对每个视频进行评分。</span>
+          </p>
+        </div>
+        <div id="module-b-card" class="module-card" onclick="showView('view-module-b')">
+          <h3>Module B &nbsp;<span class="card-title-cn">模块 B</span></h3>
+          <p>
+            <strong>Thumbnail Selection</strong> / <strong>封面选择</strong><br><br>
+            View thumbnails for each video and pick your top 2 choices.<br>
+            <span class="card-cn">查看每个视频的封面缩略图，选择您最喜欢的 2 个。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE A: Video List -->
+  <div id="view-module-a" class="view">
+    <div class="header">
+      <div class="header-left">
+        <button class="btn btn-outline-instr" onclick="showView('view-instructions')">&#128203; Instructions / 说明</button>
+        <h2>Module A — Interest Collection / 兴趣收集</h2>
+      </div>
+      <div class="header-right">
+        <span id="a-progress"></span>
+        <button id="btn-finish-a" class="btn btn-finish" onclick="finishStudy()" disabled>Finish A</button>
+        <button class="btn btn-success btn-sm" onclick="exportData()">Export</button>
+        <button class="btn btn-secondary" onclick="showView('view-dashboard')">Dashboard</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="lang-tabs">
+        <button class="lang-tab active" data-lang="ZH" onclick="switchLangA('ZH')">Vertical <span class="tab-cn">竖版</span></button>
+        <button class="lang-tab" data-lang="EN" onclick="switchLangA('EN')">Horizontal <span class="tab-cn">横版</span></button>
+      </div>
+      <div id="grid-a" class="video-grid"></div>
+      <p class="survey-shortcut"><a href="#" onclick="openSurvey();return false" id="survey-shortcut-link"></a></p>
+    </div>
+  </div>
+
+  <!-- MODULE A: Player + Rating -->
+  <div id="view-player-a" class="view">
+    <div class="header">
+      <div class="header-left">
+        <h2 id="player-a-title">Video Rating</h2>
+      </div>
+      <div class="header-right">
+        <span id="a-progress-player"></span>
+        <button class="btn btn-secondary" onclick="backToGridA()">← Grid / 返回列表</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="player-section">
+        <video id="video-a" controls>
+          <source src="" type="video/mp4">
+        </video>
+        <div class="likert-question">
+          <span class="likert-q-en">How well does this video match your interests?</span>
+          <span class="likert-q-cn">这个视频有多符合你的兴趣？</span>
+        </div>
+        <div class="likert-scale">
+          <div class="likert-col" data-val="1">
+            <div class="likert-en">Not interested<br>at all</div>
+            <div class="likert-cn">非常不感兴趣</div>
+            <div class="likert-circle"></div>
+          </div>
+          <div class="likert-col" data-val="2">
+            <div class="likert-en">Somewhat<br>uninterested</div>
+            <div class="likert-cn">比较不感兴趣</div>
+            <div class="likert-circle"></div>
+          </div>
+          <div class="likert-col" data-val="3">
+            <div class="likert-en">Neutral</div>
+            <div class="likert-cn">一般</div>
+            <div class="likert-circle"></div>
+          </div>
+          <div class="likert-col" data-val="4">
+            <div class="likert-en">Somewhat<br>interested</div>
+            <div class="likert-cn">比较感兴趣</div>
+            <div class="likert-circle"></div>
+          </div>
+          <div class="likert-col" data-val="5">
+            <div class="likert-en">Very<br>interested</div>
+            <div class="likert-cn">非常感兴趣</div>
+            <div class="likert-circle"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-submit-rating" onclick="submitRatingA()">Submit Rating / 提交评分</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE B: Task List -->
+  <div id="view-module-b" class="view">
+    <div class="header">
+      <div class="header-left">
+        <button class="btn btn-outline-instr" onclick="showView('view-instr-b')">&#128203; Instructions / 说明</button>
+        <h2>Module B — Thumbnail Experiment / 封面选择实验</h2>
+      </div>
+      <div class="header-right">
+        <span id="b-progress"></span>
+        <button id="btn-submit-b" class="btn btn-finish" onclick="submitModuleB()" disabled>Submit / 提交</button>
+        <button class="btn btn-success btn-sm" onclick="exportDataB()">Export</button>
+        <button class="btn btn-secondary" onclick="showView('view-dashboard')">Dashboard</button>
+        <button class="btn btn-secondary" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="content">
+      <div id="task-list-b" class="task-list"></div>
+    </div>
+  </div>
+
+  <!-- MODULE B: Thumbnail Selection (pick 3) -->
+  <div id="view-thumb-select" class="view">
+    <div class="header">
+      <div class="header-left">
+        <h2 id="thumb-title">Choose Thumbnails</h2>
+      </div>
+      <div class="header-right">
+        <span id="thumb-select-count">0 / 3 selected</span>
+        <button id="btn-confirm-thumb" class="btn btn-primary" onclick="confirmThumbSelection()" disabled>Confirm / 确认</button>
+        <button class="btn btn-secondary" onclick="showView('view-module-b')">Back / 返回</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="thumb-selection">
+        <h3>Select the 3 covers you like most / 选出您最喜欢的 3 个封面</h3>
+        <p style="font-size:14px;color:#c0392b;margin:-8px 0 14px;">
+          Evaluate based on pure design: visual appeal, aesthetics, and layout.
+Note: Completely disregard the language of the text. Treat all typography as a visual shape to avoid any language-familiarity bias.<br>
+          <span style="color:#a93226">评判标准：纯视觉设计（美观度、色彩、排版）。
+            注意：请忽略文字是哪种语言，将文字仅视为视觉排版的一部分，避免语言熟悉度带来的偏见。</span>
+        </p>
+        <div id="thumb-grid" class="thumb-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE B: Video Playback + Matching Question -->
+  <div id="view-video-b" class="view">
+    <div class="header">
+      <div class="header-left">
+        <h2 id="video-b-title">Video</h2>
+      </div>
+      <div class="header-right">
+        <span id="b-progress-video"></span>
+      </div>
+    </div>
+    <div class="content">
+      <div class="player-section">
+        <video id="video-b" controls>
+          <source src="" type="video/mp4">
+        </video>
+      </div>
+      <div class="questionnaire">
+        <div class="match-question-layout">
+          <div class="match-cover-preview">
+            <img id="match-cover-img" src="" alt="Selected Cover" />
+          </div>
+          <div class="match-question-content">
+            <h3>How well does the video content match your expectations based on the cover you chose?</h3>
+            <p style="color:#666;font-size:14px;margin-bottom:16px;">视频内容与你基于这个封面产生的预期匹配度如何？</p>
+            <div id="match-options" class="match-options">
+              <label class="survey-opt"><input type="radio" name="match" value="highly_consistent"><span>A. Highly consistent / 高度符合</span></label>
+              <label class="survey-opt"><input type="radio" name="match" value="somewhat_consistent"><span>B. Somewhat consistent / 比较符合</span></label>
+              <label class="survey-opt"><input type="radio" name="match" value="different"><span>C. Different from expected / 与预期不同</span></label>
+              <label class="survey-opt"><input type="radio" name="match" value="completely_different"><span>D. Completely different / 完全不同</span></label>
+            </div>
+            <button class="btn btn-primary" onclick="submitVideoBAnswer()" style="margin-top:16px">Next Case / 下一个案例</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SURVEY MODAL -->
+  <div id="survey-overlay" class="survey-overlay" style="display:none">
+    <div class="survey-modal">
+      <div id="survey-form">
+        <h2 id="survey-title"></h2>
+        <p id="survey-intro" class="survey-intro"></p>
+
+        <!-- Q1 Why high ratings (Multiple Choice + Other) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq1-label"></p>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="visual_appeal"><span id="sq1-a"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="title_text"><span id="sq1-b"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="topic_interest"><span id="sq1-c"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="emotional_value"><span id="sq1-d"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="info_dense"><span id="sq1-e"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq1" value="person_charm"><span id="sq1-f"></span></label>
+          <label class="survey-opt survey-opt-other"><input type="checkbox" name="sq1" value="other"><span id="sq1-g"></span><input type="text" id="sq1-other" class="survey-other-input" placeholder=""></label>
+        </div>
+
+        <!-- Q2 Why low ratings / skipped (Multiple Choice + Other) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq2-label"></p>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="poor_quality"><span id="sq2-a"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="clickbait_title"><span id="sq2-b"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="no_interest"><span id="sq2-c"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="visual_fatigue"><span id="sq2-d"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="info_missing"><span id="sq2-e"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq2" value="discomfort"><span id="sq2-f"></span></label>
+          <label class="survey-opt survey-opt-other"><input type="checkbox" name="sq2" value="other"><span id="sq2-g"></span><input type="text" id="sq2-other" class="survey-other-input" placeholder=""></label>
+        </div>
+
+        <!-- Q3 Visual style preference (Multiple Choice) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq3-label"></p>
+          <label class="survey-opt"><input type="checkbox" name="sq3" value="minimalist"><span id="sq3-a"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq3" value="high_info"><span id="sq3-b"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq3" value="high_saturation"><span id="sq3-c"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq3" value="natural"><span id="sq3-d"></span></label>
+        </div>
+
+        <!-- Q4 Text importance (Single Choice) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq4-label"></p>
+          <label class="survey-opt"><input type="radio" name="sq4" value="very_important"><span id="sq4-a"></span></label>
+          <label class="survey-opt"><input type="radio" name="sq4" value="somewhat_important"><span id="sq4-b"></span></label>
+          <label class="survey-opt"><input type="radio" name="sq4" value="neutral"><span id="sq4-c"></span></label>
+          <label class="survey-opt"><input type="radio" name="sq4" value="unimportant"><span id="sq4-d"></span></label>
+        </div>
+
+        <!-- Q5 Click-exciting elements (Multiple Choice, top 3) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq5-label"></p>
+          <label class="survey-opt"><input type="checkbox" name="sq5" value="expressions"><span id="sq5-a"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq5" value="action"><span id="sq5-b"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq5" value="objects"><span id="sq5-c"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq5" value="comparison"><span id="sq5-d"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq5" value="aesthetic"><span id="sq5-e"></span></label>
+        </div>
+
+        <!-- Q6 Common features of highly-rated (Short Answer) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq6-label"></p>
+          <p class="survey-hint" id="sq6-hint"></p>
+          <textarea id="sq6-answer" class="survey-textarea" rows="3"></textarea>
+        </div>
+
+        <!-- Q7 Repelling covers (Multiple Choice) -->
+        <div class="survey-q">
+          <p class="survey-q-label" id="sq7-label"></p>
+          <label class="survey-opt"><input type="checkbox" name="sq7" value="clickbait"><span id="sq7-a"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq7" value="blurry"><span id="sq7-b"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq7" value="cluttered"><span id="sq7-c"></span></label>
+          <label class="survey-opt"><input type="checkbox" name="sq7" value="misleading"><span id="sq7-d"></span></label>
+        </div>
+
+        <div class="survey-actions">
+          <button class="btn btn-primary btn-survey-submit" onclick="submitSurvey()">Submit Survey / 提交问卷</button>
+          <button class="btn btn-secondary" onclick="closeSurvey()">Cancel / 取消</button>
+        </div>
+      </div>
+      <div id="survey-success" style="display:none">
+        <div class="survey-success-msg">
+          <h2>Submission Successful!</h2>
+          <p>Thank you for your cooperation!</p>
+          <p style="margin-top:12px;color:#d35400;font-weight:bold;">Please click "Export" below to download your data, then send the file to the Experimenter.</p>
+          <h2>提交成功！</h2>
+          <p>感谢您的配合！</p>
+          <p style="margin-top:12px;color:#d35400;font-weight:bold;">请点击下方"Export"按钮导出数据，然后将文件发送给实验负责人。</p>
+          <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;">
+            <button class="btn btn-success" onclick="exportData()">Export / 导出数据</button>
+            <button class="btn btn-primary" onclick="closeSurvey()">Close / 关闭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rating-toast" class="rating-toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
