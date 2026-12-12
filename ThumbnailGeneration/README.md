@@ -1,15 +1,41 @@
 # Thumbnail Generation Pipeline
 
-This repository is organized around one core execution path:
+This directory contains both stages of PVTG:
+
+- Personalized highlight retrieval runs from `PHD/main.py` and produces per-shot scores for each user and video.
+- Personalized thumbnail generation runs through the editing pipeline below using selected frame paths.
+
+The generation execution path is:
 
 `run_pipeline.sh` -> `scripts/pipeline-python.sh` -> `pipeline.py` -> `stages/*` -> `modules/*`
 
-Everything else should be treated as support tooling, evaluation code, or experiment utilities.
+`eval/`, figures, and user-study helper scripts provide evaluation and experiment utilities.
+
+## Highlight Retrieval
+
+Set `dataset.root` in `PHD/configs/ims.yaml` to the prepared feature and interaction-index directory. Each sample must include `video_text_embedding` (512 dimensions by default), alongside user/video IDs, highlight labels, and preference history. Then run:
+
+```bash
+cd PHD
+python main.py --dataset ims --device cuda --seed 42 --is_save_preds 1
+```
+
+The output is a score list for each `(user_id, video_id)` pair. To run generation, map ranked shot indices to representative frame paths and prepare a dataset directory containing:
+
+```text
+<dataset>/
+├── sampled_vids.json
+├── video_captions.json
+└── vids/<video_id>/<frame_filename>.jpg
+```
+
+For user-specific inputs, `sampled_vids.json` has the form `{user_id: {video_id: [ranked_frame_paths]}}`. The raw retrieval score JSON is not a frame-path manifest. Data preprocessing, ID mapping, and score-to-frame conversion are supplied separately.
 
 ## Core Layout
 
 ```text
 .
+├── PHD/                        # Paper Stage 1: personalized highlight retrieval
 ├── pipeline.py                 # End-to-end orchestration
 ├── run_pipeline.sh             # Generic repo-level entrypoint
 ├── modules/
@@ -19,10 +45,10 @@ Everything else should be treated as support tooling, evaluation code, or experi
 │   ├── intensity_predictor.py  # CLIP-based user intensity profiling
 │   └── metrics.py              # Runtime image quality metrics
 ├── stages/
-│   ├── remove_text.py          # Stage 0
-│   ├── instruction_gen.py      # Stage 1
-│   ├── image_edit.py           # Stage 2
-│   ├── add_text.py             # Stage 3
+│   ├── remove_text.py
+│   ├── instruction_gen.py      # Step 1
+│   ├── image_edit.py           # Step 2
+│   ├── add_text.py             # Step 3
 │   └── vlm_judge.py            # Candidate scoring / retry selection
 ├── scripts/
 │   ├── pipeline-python.sh      # Runtime selection: venv / uv / system / apptainer
@@ -37,6 +63,8 @@ Everything else should be treated as support tooling, evaluation code, or experi
 
 ## Pipeline Stages
 
+The stage numbers below are internal steps of the paper's thumbnail generation stage. They are separate from the paper's Stage 1 highlight retriever in `PHD/`.
+
 1. `remove_text`: clean the selected key frames.
 2. `instruction_gen`: generate edit instructions from cleaned frames plus caption/topic.
 3. `image_edit`: generate thumbnail edits across intensity levels.
@@ -47,7 +75,7 @@ Everything else should be treated as support tooling, evaluation code, or experi
 
 ## Run
 
-Use the generic wrapper:
+Run the generation commands from `ThumbnailGeneration` using the generic wrapper:
 
 ```bash
 ./run_pipeline.sh imgs/original_dataset/Tiktok --exp-name thumbnail_demo
@@ -68,12 +96,6 @@ Useful flags:
 - artifacts: `artifacts/intensity_predictor`
 - reference thumbnails: `imgs/thumbnail_ref`
 - user history: sibling dataset root named `*_hisclick`
-
-Examples:
-
-- `imgs/original_dataset` -> `imgs/original_dataset_hisclick`
-- `imgs/UserStudy` -> `imgs/UserStudy_hisclick`
-- `imgs/original_dataset/Tiktok` -> `imgs/original_dataset_hisclick`
 
 ## Deployment Notes
 

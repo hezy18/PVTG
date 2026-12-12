@@ -1,0 +1,37 @@
+dataset:
+  root: /thuir/hzy/CoverGenerate/immersion_data
+  train_path: final_data/train_his.pkl
+  val_path: final_data/val_his.pkl
+  test_path: final_data/test_his.pkl
+  mm_feature_type: 'clip_openai'
+  T_max: 44
+  His_max: 40
+  num_users: 30
+  num_items: 2684
+  user_input: 'both'
+  video_input: 'both'
+
+model:
+  
+  d_model: 512
+  num_layers_enc: 4
+  n_head: 8
+  input_id_dim: 512
+  input_text_dim: 512
+  fusion_heads: 2
+  learnable_bias: 0
+  use_pe: 1
+  
+train:
+  batch_size: 8
+  epochs: 5
+  lr: 0.001
+  weight_decay: 0
+
+loss:
+  w_interestCE: 0.0
+  w_interestKL: 0.0
+  w_interestBPR: 0.0
+  w_focalLoss: 1.0
+  focal_alpha: 0.8
+  focal_gamma: 2.0

@@ -89,3 +89,9 @@ tmp_*.json
 *.feather
 *.sqlite
 *.db
+
+# Stage 1 source directories
+!ThumbnailGeneration/PHD/models/
+!ThumbnailGeneration/PHD/models/*.py
+!ThumbnailGeneration/PHD/datasets/
+!ThumbnailGeneration/PHD/datasets/*.py
